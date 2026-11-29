@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClearAir - breathe easier through smoggy winters</title>
+  <meta name="description" content="Personalised daily routines, indoor air hacks and sustainable swaps for families and communities facing winter smog, with the real impact of each choice explained.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314202b'/%3E%3Crect x='5' y='12' width='4' height='10' fill='%232e8b57'/%3E%3Crect x='11' y='9' width='4' height='13' fill='%23b58900'/%3E%3Crect x='17' y='6' width='4' height='16' fill='%23d9620a'/%3E%3Crect x='23' y='10' width='4' height='12' fill='%23c62828'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="top">
+    <div class="wrap">
+      <h1>ClearAir</h1>
+      <p class="tag">Breathe easier through smoggy winters. Daily routines, indoor air hacks and cleaner choices for your home, school or neighbourhood, with the real impact of each one explained.</p>
+      <div class="scale" aria-hidden="true"><i class="s-good"></i><i class="s-moderate"></i><i class="s-usg"></i><i class="s-unhealthy"></i><i class="s-very_unhealthy"></i><i class="s-hazardous"></i></div>
+    </div>
+  </header>
+  <noscript><p class="notice">ClearAir needs JavaScript to build your plan.</p></noscript>
+  <p class="notice wrap" role="note"><strong>General information, not medical advice.</strong> Air data is modelled on a coarse grid, so your street can be worse. Nothing you enter is stored.</p>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <section class="card" aria-labelledby="h-where">
+      <h2 id="h-where"><span class="step">1</span> Where are you?</h2>
+      <div class="row">
+        <label class="grow" for="q">Search your city or town</label>
+      </div>
+      <div class="row">
+        <input type="search" id="q" class="grow" maxlength="80" autocomplete="off" placeholder="e.g. Delhi, Lucknow, Pune">
+        <button type="button" class="btn" id="search">Search</button>
+        <button type="button" class="btn ghost" id="locate">Use my location</button>
+      </div>
+      <ul id="results" class="picks" aria-label="Search results"></ul>
+      <div class="row samples">
+        <span>No internet data? Try a sample:</span>
+        <button type="button" class="link" data-sample="delhi_winter">Delhi winter smog</button>
+        <button type="button" class="link" data-sample="bengaluru_winter">Bengaluru</button>
+        <button type="button" class="link" data-sample="clean_day">Clean-air day</button>
+      </div>
+      <details>
+        <summary>Or type today's reading yourself</summary>
+        <div class="row">
+          <label for="manual">Today's AQI (0 to 500) <input type="number" id="manual" min="0" max="999" inputmode="numeric"></label>
+          <button type="button" class="btn ghost" id="use-manual">Use this reading</button>
+        </div>
+      </details>
+      <p id="where-status" class="chosen" aria-live="polite">No location chosen yet.</p>
+    </section>
+
+    <section class="card" aria-labelledby="h-home">
+      <h2 id="h-home"><span class="step">2</span> About your household</h2>
+      <p class="hint">Choices only shape your advice. Nothing is saved, and no names or addresses are needed.</p>
+      <form id="profile" autocomplete="off" novalidate>
+        <fieldset>
+          <legend>This plan is for</legend>
+          <label class="opt"><input type="radio" name="audience" value="family" checked> A family</label>
+          <label class="opt"><input type="radio" name="audience" value="school"> A school</label>
+          <label class="opt"><input type="radio" name="audience" value="community"> A community or neighbourhood</label>
+        </fieldset>
+        <fieldset>
+          <legend>Who is in your care? <span class="hint">(tick any)</span></legend>
+          <label class="opt"><input type="checkbox" id="kids-young"> Young children (under 5)</label>
+          <label class="opt"><input type="checkbox" id="kids-school"> School-age children</label>
+          <label class="opt"><input type="checkbox" id="elderly"> Older adults (65+)</label>
+          <label class="opt"><input type="checkbox" id="sensitive"> Someone with asthma, a heart or lung condition, or pregnancy</label>
+        </fieldset>
+        <div class="grid">
+          <label>How draughty is your home?
+            <select id="tight"><option value="tight">Tight, well sealed</option><option value="average" selected>Average</option><option value="leaky">Draughty or leaky</option></select></label>
+          <label>When do you open windows?
+            <select id="vent"><option value="open_all_day" selected>Most of the day</option><option value="open_morning">Mornings</option><option value="mostly_closed">Rarely</option></select></label>
+          <label>How do you cook?
+            <select id="cooking"><option value="lpg_png" selected>LPG or piped gas</option><option value="induction_electric">Induction or electric</option><option value="biomass">Wood, dung or crop waste</option><option value="kerosene">Kerosene</option><option value="other">Something else</option></select></label>
+          <label>How do you heat rooms?
+            <select id="heating"><option value="none" selected>We don't</option><option value="electric">Electric heater</option><option value="gas">Gas heater</option><option value="wood_coal">Wood, coal or charcoal</option><option value="other">Something else</option></select></label>
+          <label>Main way of getting around
+            <select id="commute"><option value="two_wheeler" selected>Two-wheeler</option><option value="car">Car</option><option value="bus_metro">Bus or metro</option><option value="walk">Walk</option><option value="cycle">Cycle</option><option value="wfh">Work from home</option></select></label>
+          <label>One-way distance (km)
+            <input type="number" id="km" min="0" max="100" step="0.5" value="8" inputmode="decimal"></label>
+          <label>Usual outdoor walk, play or exercise
+            <select id="routine"><option value="morning" selected>In the morning</option><option value="evening">In the evening</option><option value="none">None</option></select></label>
+          <label>Budget for air-quality fixes
+            <select id="budget"><option value="low" selected>Very little</option><option value="medium">Some</option><option value="high">Comfortable</option></select></label>
+        </div>
+        <label class="opt"><input type="checkbox" id="purifier"> We already have an air purifier</label>
+        <label class="opt"><input type="checkbox" id="wfh"> Someone can work or study from home on bad days</label>
+        <div class="grid">
+          <label>Language for the advice
+            <select id="language"><option>English</option><option>Hindi</option><option>Kannada</option><option>Marathi</option><option>Tamil</option><option>Telugu</option><option>Bengali</option><option>Gujarati</option></select></label>
+          <label class="opt align-end"><input type="checkbox" id="use-ai" checked> Use AI to personalise the wording</label>
+        </div>
+        <div class="row"><button type="submit" class="btn big" id="build">Build my plan</button></div>
+      </form>
+    </section>
+
+    <div id="plan" class="plan" tabindex="-1" aria-live="polite"></div>
+
+    <section id="ask-card" class="card" aria-labelledby="h-ask" hidden>
+      <h2 id="h-ask">Ask a question</h2>
+      <p class="hint">For example: Can I burn leaves? Is it safe to run outside? How do I clean air cheaply?</p>
+      <div class="row">
+        <label class="grow" for="question">Your question</label>
+      </div>
+      <div class="row">
+        <input type="text" id="question" class="grow" maxlength="400">
+        <button type="button" class="btn" id="ask">Ask</button>
+      </div>
+      <div id="answer" tabindex="-1" aria-live="polite"></div>
+    </section>
+  </main>
+  <div id="status" class="sr-only" role="status" aria-live="polite"></div>
+  <footer class="wrap"><p>ClearAir is a hackathon project. Air data: Open-Meteo (CAMS model). AQI uses US EPA PM2.5 bands; India's CPCB index uses different bands, so PM2.5 is always shown.</p></footer>
+  <script src="/app.js" defer></script>
+</body>
+</html>
